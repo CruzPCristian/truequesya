@@ -359,3 +359,9 @@ main {
 .marca-obligatorio {
   color: #b71c1c;
 }
+
+.titulo-item {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+  color: #2e7d32;
+}
