@@ -54,3 +54,22 @@ export function validarRegistro(datos) {
     contrasena: validarContrasena(datos.contrasena),
   })
 }
+
+export const TIPOS_PERMITIDOS = ['image/jpeg', 'image/png']
+const TAMANO_MAXIMO = 2 * 1024 * 1024 // 2 MB
+
+export function validarProducto(datos, archivo) {
+  const errores = {}
+
+  if (!datos.nombre.trim()) errores.nombre = 'El nombre es obligatorio.'
+  else if (datos.nombre.trim().length < 3) errores.nombre = 'El nombre debe tener al menos 3 caracteres.'
+
+  if (!datos.descripcion.trim()) errores.descripcion = 'La descripción es obligatoria.'
+  else if (datos.descripcion.trim().length < 10) errores.descripcion = 'La descripción debe tener al menos 10 caracteres.'
+
+  if (!archivo) errores.foto = 'La foto es obligatoria.'
+  else if (!TIPOS_PERMITIDOS.includes(archivo.type)) errores.foto = 'La foto debe ser jpg o png.'
+  else if (archivo.size > TAMANO_MAXIMO) errores.foto = 'La foto pesa más de 2 MB. Elige una más liviana.'
+
+  return errores
+}

@@ -2,9 +2,8 @@ import { useState } from 'react'
 import { misProductos } from '../data/misProductos'
 import FotoProducto from '../components/FotoProducto'
 import { useBorrador } from '../hooks/useBorrador'
+import { TIPOS_PERMITIDOS, validarProducto } from '../utils/validaciones'
 
-const TIPOS_PERMITIDOS = ['image/jpeg', 'image/png']
-const TAMANO_MAXIMO = 2 * 1024 * 1024 // 2 MB
 
 function MisProductos() {
   const [productos, setProductos] = useState(misProductos)
@@ -31,26 +30,12 @@ function MisProductos() {
     }
   }
 
-  function validar() {
-    const nuevos = {}
-
-    if (!datos.nombre.trim()) nuevos.nombre = 'El nombre es obligatorio.'
-    else if (datos.nombre.trim().length < 3) nuevos.nombre = 'El nombre debe tener al menos 3 caracteres.'
-
-    if (!datos.descripcion.trim()) nuevos.descripcion = 'La descripción es obligatoria.'
-    else if (datos.descripcion.trim().length < 10) nuevos.descripcion = 'La descripción debe tener al menos 10 caracteres.'
-
-    if (!archivo) nuevos.foto = 'La foto es obligatoria.'
-    else if (!TIPOS_PERMITIDOS.includes(archivo.type)) nuevos.foto = 'La foto debe ser jpg o png.'
-    else if (archivo.size > TAMANO_MAXIMO) nuevos.foto = 'La foto pesa más de 2 MB. Elige una más liviana.'
-
-    return nuevos
-  }
+  
 
   function crear(e) {
     e.preventDefault()
     setAviso('')
-    const nuevos = validar()
+    const nuevos = validarProducto(datos, archivo)
     setErrores(nuevos)
 
     // Sin errores: agrega el producto al principio de la lista (aún sin publicar)
