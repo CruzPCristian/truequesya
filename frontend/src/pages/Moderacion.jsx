@@ -27,7 +27,7 @@ function Moderacion() {
         {pendientes.map((p) => (
           <li key={p.id} className="producto-item">
             <div>
-              <h2 style={{ margin: '0 0 4px', fontSize: '1.2rem', color: '#2e7d32' }}>{p.nombre}</h2>
+              <h2 className="titulo-item">{p.nombre}</h2>
               <p>Ofrece: {p.propietario}</p>
               <p>Publicado el {formatearFecha(p.fecha)}</p>
             </div>
