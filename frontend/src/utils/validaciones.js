@@ -73,3 +73,20 @@ export function validarProducto(datos, archivo) {
 
   return errores
 }
+
+export function validarOferta(datos) {
+  const cantidad = Number(datos.cantidad)
+  const errores = {}
+
+  if (!datos.producto) errores.producto = 'Elige el producto que ofreces.'
+
+  if (!datos.cantidad) errores.cantidad = 'La cantidad es obligatoria.'
+  else if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 99) {
+    errores.cantidad = 'La cantidad debe ser un número entero entre 1 y 99.'
+  }
+
+  if (!datos.mensaje.trim()) errores.mensaje = 'El mensaje es obligatorio.'
+  else if (datos.mensaje.trim().length < 5) errores.mensaje = 'El mensaje debe tener al menos 5 caracteres.'
+
+  return errores
+}
