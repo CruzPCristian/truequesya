@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { misProductos } from '../data/misProductos'
 import FotoProducto from '../components/FotoProducto'
+import { useBorrador } from '../hooks/useBorrador'
 
 const TIPOS_PERMITIDOS = ['image/jpeg', 'image/png']
 const TAMANO_MAXIMO = 2 * 1024 * 1024 // 2 MB
 
 function MisProductos() {
   const [productos, setProductos] = useState(misProductos)
-  const [datos, setDatos] = useState({ nombre: '', descripcion: '' })
+  const [datos, setDatos] = useBorrador('borrador-producto', { nombre: '', descripcion: '' })
   const [archivo, setArchivo] = useState(null)
   const [vistaPrevia, setVistaPrevia] = useState('')
   const [claveFoto, setClaveFoto] = useState(0)
