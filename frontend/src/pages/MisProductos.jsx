@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { misProductos } from '../data/misProductos'
 
 import { useBorrador } from '../hooks/useBorrador'
 import { TIPOS_PERMITIDOS, validarProducto } from '../utils/validaciones'
 import FormularioProducto from '../components/FormularioProducto'
 import ItemProducto from '../components/ItemProducto'
+import { useProductos } from '../hooks/useProductos'
 
 function MisProductos() {
-  const [productos, setProductos] = useState(misProductos)
+  const { productos, agregarProducto, publicarProducto } = useProductos()
   const [datos, setDatos] = useBorrador('borrador-producto', { nombre: '', descripcion: '' })
   const [archivo, setArchivo] = useState(null)
   const [vistaPrevia, setVistaPrevia] = useState('')
@@ -48,7 +48,7 @@ function MisProductos() {
         foto: vistaPrevia,
         publicado: false,
       }
-      setProductos([nuevo, ...productos])
+      agregarProducto(nuevo)
       setDatos({ nombre: '', descripcion: '' })
       setArchivo(null)
       setVistaPrevia('')
@@ -59,7 +59,7 @@ function MisProductos() {
 
   function publicar(id) {
     const producto = productos.find((p) => p.id === id)
-    setProductos(productos.map((p) => (p.id === id ? { ...p, publicado: true } : p)))
+    publicarProducto(id)
     setAviso(`"${producto.nombre}" ya está publicado.`)
   }
 
