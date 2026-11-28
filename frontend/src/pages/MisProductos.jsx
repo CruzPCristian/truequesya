@@ -3,7 +3,7 @@ import { misProductos } from '../data/misProductos'
 import FotoProducto from '../components/FotoProducto'
 import { useBorrador } from '../hooks/useBorrador'
 import { TIPOS_PERMITIDOS, validarProducto } from '../utils/validaciones'
-
+import FormularioProducto from '../components/FormularioProducto'
 
 function MisProductos() {
   const [productos, setProductos] = useState(misProductos)
@@ -67,75 +67,15 @@ function MisProductos() {
       <h1>Mis productos</h1>
       <p>Crea tus productos y publícalos cuando quieras ofrecerlos en trueque.</p>
 
-      <form className="formulario" onSubmit={crear} noValidate>
-        <h2>Crear producto</h2>
-
-        <div className="campo">
-          <label htmlFor="foto">Foto del producto</label>
-          <input
-            key={claveFoto}
-            id="foto"
-            type="file"
-            accept="image/jpeg,image/png"
-            onChange={cambiarFoto}
-            aria-invalid={errores.foto ? 'true' : 'false'}
-            aria-describedby={errores.foto ? 'ayuda-foto error-foto' : 'ayuda-foto'}
-          />
-          <span id="ayuda-foto" className="ayuda">
-            Formato jpg o png, máximo 2 MB.
-          </span>
-          {errores.foto && (
-            <span id="error-foto" className="error" role="alert">
-              {errores.foto}
-            </span>
-          )}
-          {vistaPrevia && (
-            <div className="vista-previa">
-              <FotoProducto nombre={datos.nombre.trim() || 'producto nuevo'} foto={vistaPrevia} />
-            </div>
-          )}
-        </div>
-
-        <div className="campo">
-          <label htmlFor="nombre">Nombre del producto o servicio</label>
-          <input
-            id="nombre"
-            name="nombre"
-            type="text"
-            maxLength="60"
-            value={datos.nombre}
-            onChange={cambiar}
-            aria-invalid={errores.nombre ? 'true' : 'false'}
-            aria-describedby={errores.nombre ? 'error-nombre' : undefined}
-          />
-          {errores.nombre && (
-            <span id="error-nombre" className="error" role="alert">
-              {errores.nombre}
-            </span>
-          )}
-        </div>
-
-        <div className="campo">
-          <label htmlFor="descripcion">Descripción de tu oferta</label>
-          <textarea
-            id="descripcion"
-            name="descripcion"
-            rows="4"
-            maxLength="300"
-            value={datos.descripcion}
-            onChange={cambiar}
-            aria-invalid={errores.descripcion ? 'true' : 'false'}
-            aria-describedby={errores.descripcion ? 'error-descripcion' : undefined}
-          />
-          {errores.descripcion && (
-            <span id="error-descripcion" className="error" role="alert">
-              {errores.descripcion}
-            </span>
-          )}
-        </div>
-
-        <button type="submit" className="boton">Crear producto</button>
-      </form>
+      <FormularioProducto
+  datos={datos}
+  errores={errores}
+  vistaPrevia={vistaPrevia}
+  claveFoto={claveFoto}
+  alCambiar={cambiar}
+  alCambiarFoto={cambiarFoto}
+  alEnviar={crear}
+/>
 
       {aviso && (
         <p className="exito" role="status">
