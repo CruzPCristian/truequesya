@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { publicaciones } from '../data/publicaciones'
-import { misProductos } from '../data/misProductos'
 import FotoProducto from '../components/FotoProducto'
 import FormularioOferta from '../components/FormularioOferta'
 import { useFormulario } from '../hooks/useFormulario'
+import { useProductos } from '../hooks/useProductos'
 import { validarOferta } from '../utils/validaciones'
 
 const valoresIniciales = { producto: '', cantidad: '1', mensaje: '' }
 
 function DetallePublicacion() {
   const { id } = useParams()
+  const { productos } = useProductos()
   const publicacion = publicaciones.find((p) => p.id === Number(id))
   const [enviado, setEnviado] = useState(false)
   const { datos, errores, enviando, cambiar, enviar, reiniciar } = useFormulario(
@@ -60,7 +61,7 @@ function DetallePublicacion() {
       <p>Ofrece: {publicacion.propietario}</p>
       <p>Publicado el {fechaLegible}</p>
 
-      {misProductos.length === 0 ? (
+      {productos.length === 0 ? (
         <p>
           Para ofertar necesitas tener al menos un producto.{' '}
           <Link to="/mis-productos">Crea tu primer producto</Link>
@@ -69,7 +70,7 @@ function DetallePublicacion() {
         <FormularioOferta
           datos={datos}
           errores={errores}
-          productos={misProductos}
+          productos={productos}
           enviando={enviando}
           enviado={enviado}
           alCambiar={cambiarCampo}
