@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { misProductos } from '../data/misProductos'
-import FotoProducto from '../components/FotoProducto'
+
 import { useBorrador } from '../hooks/useBorrador'
 import { TIPOS_PERMITIDOS, validarProducto } from '../utils/validaciones'
 import FormularioProducto from '../components/FormularioProducto'
+import ItemProducto from '../components/ItemProducto'
 
 function MisProductos() {
   const [productos, setProductos] = useState(misProductos)
@@ -89,29 +90,7 @@ function MisProductos() {
       ) : (
         <ul className="lista-productos">
           {productos.map((p) => (
-            <li key={p.id} className="producto-item">
-              <div className="producto-datos">
-                <div className="miniatura">
-                  <FotoProducto nombre={p.nombre} foto={p.foto} />
-                </div>
-                <div>
-                  <h3>{p.nombre}</h3>
-                  <p>{p.descripcion}</p>
-                </div>
-              </div>
-              {p.publicado ? (
-                <span className="insignia">Publicado</span>
-              ) : (
-                <button
-                  type="button"
-                  className="boton"
-                  onClick={() => publicar(p.id)}
-                  aria-label={`Publicar ${p.nombre}`}
-                >
-                  Publicar
-                </button>
-              )}
-            </li>
+           <ItemProducto key={p.id} producto={p} alPublicar={publicar} /> 
           ))}
         </ul>
       )}
