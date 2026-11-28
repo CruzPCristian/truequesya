@@ -19,6 +19,12 @@ export function useFormulario(valoresIniciales, validar) {
     clearTimeout(temporizador.current)
     temporizador.current = setTimeout(accion, milisegundos)
   }
+ // Deja el formulario como al inicio, listo para otro envío
+function reiniciar() {
+  setDatos(valoresIniciales)
+  setErrores({})
+  setEnviando(false)
+} 
 
   function enviar(e, alExito) {
     e.preventDefault()
@@ -33,5 +39,5 @@ export function useFormulario(valoresIniciales, validar) {
     esperar(alExito, 800)
   }
 
-  return { datos, errores, enviando, cambiar, enviar, esperar }
+  return { datos, errores, enviando, cambiar, enviar, esperar, reiniciar }
 }
