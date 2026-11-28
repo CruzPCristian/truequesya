@@ -1,0 +1,56 @@
+// Reglas de validación de los formularios.
+// Viven aquí para que las páginas solo se encarguen de mostrar la pantalla.
+const patronCorreo = /^\S+@\S+\.\S+$/
+
+function validarCorreo(correo) {
+  if (!correo.trim()) return 'El correo es obligatorio.'
+  if (!patronCorreo.test(correo)) return 'Escribe un correo válido, por ejemplo nombre@dominio.com.'
+  return undefined
+}
+
+function validarContrasena(contrasena) {
+  if (!contrasena) return 'La contraseña es obligatoria.'
+  if (contrasena.length < 6) return 'La contraseña debe tener al menos 6 caracteres.'
+  return undefined
+}
+
+function validarTexto(valor, nombreCampo) {
+  if (!valor.trim()) return `El ${nombreCampo} es obligatorio.`
+  if (valor.trim().length < 2) return `El ${nombreCampo} debe tener al menos 2 caracteres.`
+  return undefined
+}
+
+function validarDocumento(documento) {
+  if (!documento) return 'El documento es obligatorio.'
+  if (!/^\d{6,10}$/.test(documento)) return 'El documento debe tener entre 6 y 10 números, sin puntos ni espacios.'
+  return undefined
+}
+
+function validarTelefono(telefono) {
+  if (!telefono) return 'El teléfono es obligatorio.'
+  if (!/^\d{10}$/.test(telefono)) return 'El teléfono debe tener exactamente 10 números.'
+  return undefined
+}
+
+// Deja solo los campos que sí tienen un mensaje de error
+function sinVacios(errores) {
+  return Object.fromEntries(Object.entries(errores).filter(([, mensaje]) => mensaje))
+}
+
+export function validarInicio(datos) {
+  return sinVacios({
+    correo: validarCorreo(datos.correo),
+    contrasena: validarContrasena(datos.contrasena),
+  })
+}
+
+export function validarRegistro(datos) {
+  return sinVacios({
+    nombre: validarTexto(datos.nombre, 'nombre'),
+    apellido: validarTexto(datos.apellido, 'apellido'),
+    correo: validarCorreo(datos.correo),
+    documento: validarDocumento(datos.documento),
+    telefono: validarTelefono(datos.telefono),
+    contrasena: validarContrasena(datos.contrasena),
+  })
+}
