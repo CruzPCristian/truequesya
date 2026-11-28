@@ -1,6 +1,7 @@
 // Campo genérico de formulario: etiqueta + control + mensaje de error.
 // No conoce reglas del proyecto; todo le llega por props.
-// "como" permite usarlo con otro control, por ejemplo textarea.
+// "como" permite usarlo con otro control (textarea, select) y
+// "children" lleva las opciones cuando el control es un select.
 function CampoFormulario({
   name,
   etiqueta,
@@ -9,6 +10,7 @@ function CampoFormulario({
   alCambiar,
   obligatorio = true,
   como: Control = 'input',
+  children,
   ...atributosControl
 }) {
   return (
@@ -26,7 +28,9 @@ function CampoFormulario({
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={error ? `error-${name}` : undefined}
         {...atributosControl}
-      />
+      >
+        {children}
+      </Control>
       {error && (
         <span id={`error-${name}`} className="error" role="alert">
           {error}
