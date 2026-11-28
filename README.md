@@ -72,3 +72,20 @@ Mensajes de commit: Conventional Commits en español, con el formato `tipo(alcan
 ## Autor
 
 Cristian Cruz — Aprendiz SENA, ADSO, ficha 3336056, cruzpaezcristian@gmail.com.
+
+
+
+## Datos de prueba
+
+Por ahora el frontend no se conecta a ningún servidor: los datos salen de archivos de ejemplo en `frontend/src/data/` (publicaciones, productos, notificaciones, ofertas, moderación, trueques y fotos).
+
+Casos incluidos para las pruebas:
+
+- Caso límite: la publicación 6 tiene un nombre y una descripción muy largos.
+- Caso de error: la publicación 7 no tiene foto asignada en `fotos.js`.
+
+### Cómo reemplazarlos por datos reales
+
+1. Cuando el backend esté listo, cada archivo de `src/data` se cambia por una función en una carpeta `src/api/` que pida los datos al servidor.
+2. La dirección del servidor se toma de la variable `VITE_API_URL` (ver `frontend/.env.example`).
+3. Las pantallas importan hoy esos archivos directamente, así que ahí se cambia el `import` por la llamada al servidor. Los componentes de presentación no cambian, porque reciben todo por props.
