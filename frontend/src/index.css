@@ -355,3 +355,7 @@ main {
 .miniatura .foto-producto {
   height: 90px;
 }
+
+.marca-obligatorio {
+  color: #b71c1c;
+}
